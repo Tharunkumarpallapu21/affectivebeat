@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: affectivebeat-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    region: singapore
+    # Note: Persistent disks require a paid plan (starter or higher).
+    # To deploy on the free tier instead, change `plan: starter` to `plan: free`
+    # and comment out the `disk:` block below (SQLite/uploads will reset on restarts).
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: affectivebeat-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: ENV
+        value: production
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        value: sqlite:////app/data/affectivebeat.db
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://your-vercel-app.vercel.app

@@ -9,6 +9,7 @@ services:
       - path: .env
         required: false
     environment:
+      PORT: "8001"
       APP_ENV: ${APP_ENV:-production}
       SECRET_KEY: ${SECRET_KEY:-change-this-to-a-long-random-64-char-secret}
       DATABASE_URL: ${DATABASE_URL:-sqlite:///./data/affectivebeat.db}
