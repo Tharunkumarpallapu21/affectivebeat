@@ -1,0 +1,175 @@
+{
+  "study": "stress_test",
+  "evidence_type": "SYNTHETIC_SIMULATION",
+  "seed": 20261220,
+  "bootstrap_seed": 20261222,
+  "bootstrap_draws": 2000,
+  "n_sessions": 60,
+  "n_steps": 120,
+  "scenarios": {
+    "noisy_ref": {
+      "label": "Noisy Reference (30-step, 2% loss)",
+      "segment_length": 30,
+      "burst_loss": false,
+      "policies": {
+        "frame": {
+          "ndcg": 0.8496568323512594,
+          "match_pct": 80.27777777777777,
+          "churn_pct": 35.924369747899156,
+          "fallback_pct": 1.833333333333333
+        },
+        "smooth": {
+          "ndcg": 0.9444042023744662,
+          "match_pct": 94.04166666666669,
+          "churn_pct": 7.254901960784314,
+          "fallback_pct": 1.833333333333333
+        },
+        "gated": {
+          "ndcg": 0.9203477759455514,
+          "match_pct": 90.55555555555557,
+          "churn_pct": 6.358543417366946,
+          "fallback_pct": 2.5833333333333335
+        }
+      },
+      "gated_minus_frame": {
+        "mean_diff": 0.07069094359429187,
+        "ci_low": 0.06386860963987186,
+        "ci_high": 0.07736592435510894,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      },
+      "gated_minus_smooth": {
+        "mean_diff": -0.024056426428915277,
+        "ci_low": -0.028370831039256254,
+        "ci_high": -0.020100206850429875,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      }
+    },
+    "rapid": {
+      "label": "Rapid Changes (5-step, 2% loss)",
+      "segment_length": 5,
+      "burst_loss": false,
+      "policies": {
+        "frame": {
+          "ndcg": 0.844576234211513,
+          "match_pct": 79.56944444444447,
+          "churn_pct": 46.59663865546217,
+          "fallback_pct": 2.0972222222222223
+        },
+        "smooth": {
+          "ndcg": 0.8128344415016694,
+          "match_pct": 75.01388888888889,
+          "churn_pct": 26.42857142857143,
+          "fallback_pct": 2.0972222222222223
+        },
+        "gated": {
+          "ndcg": 0.7236773069358804,
+          "match_pct": 62.19444444444445,
+          "churn_pct": 22.983193277310928,
+          "fallback_pct": 2.4722222222222223
+        }
+      },
+      "gated_minus_frame": {
+        "mean_diff": -0.12089892727563246,
+        "ci_low": -0.13148420357534862,
+        "ci_high": -0.11021360456510357,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      },
+      "gated_minus_smooth": {
+        "mean_diff": -0.08915713456578897,
+        "ci_low": -0.0968466915515538,
+        "ci_high": -0.08162346413954602,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      }
+    },
+    "burst": {
+      "label": "Burst Loss (30-step, Markov 25%)",
+      "segment_length": 30,
+      "burst_loss": true,
+      "policies": {
+        "frame": {
+          "ndcg": 0.7583752711432339,
+          "match_pct": 66.68055555555556,
+          "churn_pct": 31.37254901960784,
+          "fallback_pct": 23.875
+        },
+        "smooth": {
+          "ndcg": 0.9043195331083278,
+          "match_pct": 87.80555555555559,
+          "churn_pct": 7.1568627450980395,
+          "fallback_pct": 23.875
+        },
+        "gated": {
+          "ndcg": 0.8283183124634222,
+          "match_pct": 76.84722222222221,
+          "churn_pct": 7.773109243697479,
+          "fallback_pct": 20.33333333333334
+        }
+      },
+      "gated_minus_frame": {
+        "mean_diff": 0.06994304132018825,
+        "ci_low": 0.061603746671725246,
+        "ci_high": 0.07794839037583419,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      },
+      "gated_minus_smooth": {
+        "mean_diff": -0.07600122064490572,
+        "ci_low": -0.0940961109505625,
+        "ci_high": -0.058519544115976735,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      }
+    },
+    "combined": {
+      "label": "Combined (5-step + Burst Loss)",
+      "segment_length": 5,
+      "burst_loss": true,
+      "policies": {
+        "frame": {
+          "ndcg": 0.7480057030654783,
+          "match_pct": 65.70833333333333,
+          "churn_pct": 36.45658263305323,
+          "fallback_pct": 26.013888888888882
+        },
+        "smooth": {
+          "ndcg": 0.7307385018911975,
+          "match_pct": 63.208333333333336,
+          "churn_pct": 21.1484593837535,
+          "fallback_pct": 26.013888888888882
+        },
+        "gated": {
+          "ndcg": 0.661434189081057,
+          "match_pct": 53.2638888888889,
+          "churn_pct": 18.73949579831933,
+          "fallback_pct": 21.291666666666668
+        }
+      },
+      "gated_minus_frame": {
+        "mean_diff": -0.08657151398442124,
+        "ci_low": -0.09733771584125299,
+        "ci_high": -0.07524297141944039,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      },
+      "gated_minus_smooth": {
+        "mean_diff": -0.06930431281014043,
+        "ci_low": -0.07888834751330955,
+        "ci_high": -0.05966035637786595,
+        "n_sessions": 60,
+        "n_draws": 2000,
+        "seed": 20261222
+      }
+    }
+  }
+}

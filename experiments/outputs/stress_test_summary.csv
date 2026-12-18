@@ -1,0 +1,5 @@
+scenario,gated_minus_frame_mean,gf_ci_low,gf_ci_high,gated_minus_smooth_mean,gs_ci_low,gs_ci_high,frame_churn_pct,smooth_churn_pct,gated_churn_pct,gated_fallback_pct
+noisy_ref,0.0707,0.0639,0.0774,-0.0241,-0.0284,-0.0201,35.92,7.25,6.36,2.58
+rapid,-0.1209,-0.1315,-0.1102,-0.0892,-0.0968,-0.0816,46.60,26.43,22.98,2.47
+burst,0.0699,0.0616,0.0779,-0.0760,-0.0941,-0.0585,31.37,7.16,7.77,20.33
+combined,-0.0866,-0.0973,-0.0752,-0.0693,-0.0789,-0.0597,36.46,21.15,18.74,21.29

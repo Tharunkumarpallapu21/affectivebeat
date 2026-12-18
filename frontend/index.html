@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-mood="happy" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AffectiveBeat — Music by mood</title>
+    <meta
+      name="description"
+      content="A calm music player that reads your expression locally in your browser and plays songs to match. No video saved, no cloud uploads."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23121317'/%3E%3Crect x='7.5' y='13.5' width='2.8' height='5' rx='1.4' fill='%23f3f4f6' opacity='0.72'/%3E%3Crect x='12.3' y='9.5' width='2.8' height='13' rx='1.4' fill='%23f3f4f6'/%3E%3Crect x='17.1' y='7.5' width='2.8' height='17' rx='1.4' fill='%23f3f4f6'/%3E%3Crect x='21.9' y='11.5' width='2.8' height='9' rx='1.4' fill='%23f3f4f6' opacity='0.84'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('affectivebeat_theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

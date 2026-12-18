@@ -1,0 +1,36 @@
+{
+  "study": "threshold_sensitivity",
+  "evidence_type": "SYNTHETIC_SIMULATION",
+  "seed": 20261219,
+  "n_sessions": 60,
+  "n_steps": 120,
+  "beta": 0.35,
+  "H": 3,
+  "lambda": 0.65,
+  "results": [
+    {
+      "tau": 0.35,
+      "ndcg": 0.948790216193636,
+      "match_pct": 93.95833333333331,
+      "regret": 0.048576858099125785,
+      "churn_pct": 6.554621848739497,
+      "fallback_pct": 0.01388888888888889
+    },
+    {
+      "tau": 0.5,
+      "ndcg": 0.9247778384694834,
+      "match_pct": 90.45833333333334,
+      "regret": 0.07132193867419727,
+      "churn_pct": 6.5966386554621845,
+      "fallback_pct": 2.0138888888888884
+    },
+    {
+      "tau": 0.65,
+      "ndcg": 0.7798098351649939,
+      "match_pct": 69.36111111111111,
+      "regret": 0.2084250202682756,
+      "churn_pct": 13.431372549019608,
+      "fallback_pct": 25.361111111111118
+    }
+  ]
+}

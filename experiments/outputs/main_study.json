@@ -1,0 +1,383 @@
+{
+  "study": "main_study",
+  "evidence_type": "SYNTHETIC_SIMULATION",
+  "seed": 20261218,
+  "bootstrap_seed": 99,
+  "bootstrap_draws": 2000,
+  "n_tracks": 300,
+  "n_genres": 6,
+  "n_sessions": 60,
+  "n_steps": 120,
+  "params": {
+    "beta": 0.35,
+    "tau": 0.5,
+    "H": 3,
+    "lambda": 0.65,
+    "top_k": 5
+  },
+  "conditions": {
+    "clean": {
+      "history": {
+        "ndcg": 0.4296023310487738,
+        "match_pct": 18.333333333333332,
+        "regret": 0.5415843989495088,
+        "churn_pct": 0.0,
+        "fallback_pct": 100.0,
+        "latency_mean_ms": 0.02509608332502467,
+        "latency_p95_ms": 0.03253883332339076
+      },
+      "hard": {
+        "ndcg": 0.912621773084703,
+        "match_pct": 88.875,
+        "regret": 0.08262817252857431,
+        "churn_pct": 22.75910364145658,
+        "fallback_pct": 1.8055555555555554,
+        "latency_mean_ms": 0.02588704167060819,
+        "latency_p95_ms": 0.031171166698034842
+      },
+      "frame": {
+        "ndcg": 0.9126334239505663,
+        "match_pct": 88.875,
+        "regret": 0.08262817252857431,
+        "churn_pct": 22.75910364145658,
+        "fallback_pct": 1.8055555555555554,
+        "latency_mean_ms": 0.0248938055518819,
+        "latency_p95_ms": 0.029886916679515704
+      },
+      "smooth": {
+        "ndcg": 0.9621662695725743,
+        "match_pct": 96.08333333333334,
+        "regret": 0.03576399682541106,
+        "churn_pct": 4.45378151260504,
+        "fallback_pct": 1.8055555555555554,
+        "latency_mean_ms": 0.0290720277746459,
+        "latency_p95_ms": 0.03980441670819346
+      },
+      "gated": {
+        "ndcg": 0.9620691393726688,
+        "match_pct": 96.06944444444446,
+        "regret": 0.03585427460318884,
+        "churn_pct": 4.285714285714285,
+        "fallback_pct": 0.06944444444444443,
+        "latency_mean_ms": 0.026916749997477993,
+        "latency_p95_ms": 0.03337091662463839
+      }
+    },
+    "noisy": {
+      "history": {
+        "ndcg": 0.4223466830016115,
+        "match_pct": 17.5,
+        "regret": 0.5453222615249133,
+        "churn_pct": 0.0,
+        "fallback_pct": 100.0,
+        "latency_mean_ms": 0.021950097226408616,
+        "latency_p95_ms": 0.026834583375906124
+      },
+      "hard": {
+        "ndcg": 0.8512638061780233,
+        "match_pct": 79.80555555555556,
+        "regret": 0.14033615041380212,
+        "churn_pct": 36.41456582633052,
+        "fallback_pct": 1.9722222222222217,
+        "latency_mean_ms": 0.024253972222444034,
+        "latency_p95_ms": 0.030770083333209186
+      },
+      "frame": {
+        "ndcg": 0.8512201595754304,
+        "match_pct": 79.80555555555556,
+        "regret": 0.14033615041380212,
+        "churn_pct": 36.41456582633052,
+        "fallback_pct": 1.9722222222222217,
+        "latency_mean_ms": 0.02535877777480285,
+        "latency_p95_ms": 0.033019833392700086
+      },
+      "smooth": {
+        "ndcg": 0.9491774045802757,
+        "match_pct": 94.08333333333336,
+        "regret": 0.04753059485824656,
+        "churn_pct": 7.1008403361344525,
+        "fallback_pct": 1.9722222222222217,
+        "latency_mean_ms": 0.02708790277792004,
+        "latency_p95_ms": 0.03393308327304112
+      },
+      "gated": {
+        "ndcg": 0.9258783624595014,
+        "match_pct": 90.69444444444446,
+        "regret": 0.06955837263602434,
+        "churn_pct": 6.484593837535015,
+        "fallback_pct": 2.4861111111111107,
+        "latency_mean_ms": 0.028114694442314837,
+        "latency_p95_ms": 0.03578508329989442
+      }
+    },
+    "missing": {
+      "history": {
+        "ndcg": 0.4494200051039188,
+        "match_pct": 20.833333333333336,
+        "regret": 0.5236466835748347,
+        "churn_pct": 0.0,
+        "fallback_pct": 100.0,
+        "latency_mean_ms": 0.020763472227321875,
+        "latency_p95_ms": 0.02582750005937366
+      },
+      "hard": {
+        "ndcg": 0.7968384956649754,
+        "match_pct": 71.70833333333331,
+        "regret": 0.1928780046178759,
+        "churn_pct": 43.20728291316526,
+        "fallback_pct": 25.569444444444443,
+        "latency_mean_ms": 0.023015874998514443,
+        "latency_p95_ms": 0.030499500013168774
+      },
+      "frame": {
+        "ndcg": 0.796806606702232,
+        "match_pct": 71.70833333333331,
+        "regret": 0.1928780046178759,
+        "churn_pct": 43.20728291316526,
+        "fallback_pct": 25.569444444444443,
+        "latency_mean_ms": 0.021578861110608867,
+        "latency_p95_ms": 0.026695333294810553
+      },
+      "smooth": {
+        "ndcg": 0.9417177639068041,
+        "match_pct": 92.93055555555554,
+        "regret": 0.05488797731368592,
+        "churn_pct": 7.633053221288515,
+        "fallback_pct": 25.569444444444443,
+        "latency_mean_ms": 0.024553083331082033,
+        "latency_p95_ms": 0.03139791668293886
+      },
+      "gated": {
+        "ndcg": 0.943508864919195,
+        "match_pct": 93.16666666666666,
+        "regret": 0.053341952482965915,
+        "churn_pct": 4.593837535014005,
+        "fallback_pct": 1.097222222222222,
+        "latency_mean_ms": 0.025536791668956636,
+        "latency_p95_ms": 0.03339850012859339
+      }
+    }
+  },
+  "paired_gated_vs_frame": {
+    "clean": {
+      "mean_diff": 0.049435715422102455,
+      "ci_low": 0.04518576833216889,
+      "ci_high": 0.053895600083232215,
+      "n_sessions": 60,
+      "n_draws": 2000,
+      "seed": 99,
+      "fallback_pct": 0.06944444444444443
+    },
+    "noisy": {
+      "mean_diff": 0.07465820288407124,
+      "ci_low": 0.06728265228718772,
+      "ci_high": 0.08227881350670319,
+      "n_sessions": 60,
+      "n_draws": 2000,
+      "seed": 99,
+      "fallback_pct": 2.4861111111111107
+    },
+    "missing": {
+      "mean_diff": 0.14670225821696306,
+      "ci_low": 0.13684743245182468,
+      "ci_high": 0.15604983554239407,
+      "n_sessions": 60,
+      "n_draws": 2000,
+      "seed": 99,
+      "fallback_pct": 1.097222222222222
+    }
+  },
+  "recovery_delay": {
+    "clean": {
+      "frame": {
+        "mean_delay_steps": 2.6555555555555554,
+        "n_transitions": 180,
+        "unrecovered": 0
+      },
+      "smooth": {
+        "mean_delay_steps": 3.2888888888888888,
+        "n_transitions": 180,
+        "unrecovered": 0
+      },
+      "gated": {
+        "mean_delay_steps": 3.327777777777778,
+        "n_transitions": 180,
+        "unrecovered": 0
+      }
+    },
+    "noisy": {
+      "frame": {
+        "mean_delay_steps": 3.577777777777778,
+        "n_transitions": 180,
+        "unrecovered": 0
+      },
+      "smooth": {
+        "mean_delay_steps": 3.4611111111111112,
+        "n_transitions": 180,
+        "unrecovered": 0
+      },
+      "gated": {
+        "mean_delay_steps": 4.188888888888889,
+        "n_transitions": 180,
+        "unrecovered": 0
+      }
+    },
+    "missing": {
+      "frame": {
+        "mean_delay_steps": 5.638888888888889,
+        "n_transitions": 180,
+        "unrecovered": 0
+      },
+      "smooth": {
+        "mean_delay_steps": 3.65,
+        "n_transitions": 180,
+        "unrecovered": 0
+      },
+      "gated": {
+        "mean_delay_steps": 4.166666666666667,
+        "n_transitions": 180,
+        "unrecovered": 0
+      }
+    }
+  },
+  "confusion_matrices": {
+    "clean": {
+      "labels": [
+        "happy",
+        "sad",
+        "angry",
+        "neutral",
+        "surprised"
+      ],
+      "matrix": [
+        [
+          1167,
+          33,
+          24,
+          32,
+          39
+        ],
+        [
+          34,
+          1119,
+          30,
+          28,
+          30
+        ],
+        [
+          32,
+          34,
+          1282,
+          31,
+          34
+        ],
+        [
+          44,
+          30,
+          36,
+          1483,
+          52
+        ],
+        [
+          38,
+          42,
+          35,
+          38,
+          1323
+        ]
+      ]
+    },
+    "noisy": {
+      "labels": [
+        "happy",
+        "sad",
+        "angry",
+        "neutral",
+        "surprised"
+      ],
+      "matrix": [
+        [
+          981,
+          73,
+          55,
+          64,
+          62
+        ],
+        [
+          67,
+          1260,
+          72,
+          62,
+          74
+        ],
+        [
+          69,
+          53,
+          1149,
+          65,
+          73
+        ],
+        [
+          80,
+          75,
+          71,
+          1254,
+          78
+        ],
+        [
+          56,
+          63,
+          67,
+          58,
+          1077
+        ]
+      ]
+    },
+    "missing": {
+      "labels": [
+        "happy",
+        "sad",
+        "angry",
+        "neutral",
+        "surprised"
+      ],
+      "matrix": [
+        [
+          981,
+          36,
+          22,
+          23,
+          44
+        ],
+        [
+          41,
+          1117,
+          30,
+          30,
+          33
+        ],
+        [
+          30,
+          28,
+          841,
+          28,
+          26
+        ],
+        [
+          20,
+          31,
+          29,
+          826,
+          24
+        ],
+        [
+          27,
+          28,
+          32,
+          28,
+          1004
+        ]
+      ]
+    }
+  }
+}
