@@ -1,6 +1,15 @@
-# AffectiveBeat
+# AffectiveBeat — Privacy-First Facial Emotion Music Player
 
-On-device facial expression music player built around the IEEE manuscript *"Facial Emotion-Driven Intelligent Music Player with Personalized Song Recommendations"* (`Vasu_IEEE_Music_Research.docx`).
+**Live Demo:** [affectivebeat.netlify.app](https://affectivebeat.netlify.app) • **Backend API:** [affectivebeat-backend.onrender.com](https://affectivebeat-backend.onrender.com) • **Research Evidence:** [docs/IEEE_RESEARCH_EVIDENCE.md](docs/IEEE_RESEARCH_EVIDENCE.md)
+
+![React](https://img.shields.io/badge/React_18-TypeScript-61DAFB?style=flat&logo=react&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python_3.11+-009688?style=flat&logo=fastapi&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLite%2FPostgreSQL-SQLAlchemy_2.0-336791?style=flat&logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Vite_6-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)
+![On-Device AI](https://img.shields.io/badge/Vision-On--Device_face--api-FF6F00?style=flat)
+
+On-device facial expression music player built around the IEEE manuscript *"Facial Emotion-Driven Intelligent Music Player with Personalized Song Recommendations"*.
 
 ## Overview
 
@@ -35,63 +44,3 @@ AffectiveBeat reads facial expression cues directly in your browser using `@vlad
 
 ```powershell
 .\start.ps1
-```
-
-Creates `.venv` if missing, installs backend dependencies, generates benchmark outputs if missing, selects free ports starting at `8000` (backend) and `5173` (frontend), and launches both servers.
-
-### Manual PowerShell Commands
-
-```powershell
-# 1. Backend
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8001
-
-# 2. Frontend (new terminal)
-cd frontend
-npm install
-$env:VITE_API_TARGET = "http://127.0.0.1:8001"
-npm run dev -- --host 127.0.0.1 --port 5173
-```
-
-Open `http://127.0.0.1:5173` for the app and `http://127.0.0.1:8001/docs` for the FastAPI docs.
-
-### Docker Compose
-
-Copy `.env.example` to `.env`, set a strong random `SECRET_KEY`, and run:
-
-```powershell
-copy .env.example .env
-docker compose up --build
-```
-
-- Frontend (Nginx serving built `dist/` with SPA fallback + `/api` proxy): `http://localhost:5173`
-- Backend API (FastAPI + SQLite persisted in `./data`): `http://localhost:8001`
-- Healthcheck endpoint: `http://localhost:8001/api/health`
-
-## Deploy Frontend on Vercel + Backend on Render/Railway
-
-1. **Backend (Render / Railway):**
-   - Deploy from the repository root using the default `backend` stage in `Dockerfile` (exposes port `8001`, healthcheck `/api/health`).
-   - Attach a **persistent disk** mounted at `/app/data` so the SQLite database and uploaded audio files survive restarts.
-   - Set environment variables: `SECRET_KEY` (strong random 64-character secret — read by `backend/app/config.py`), `JWT_SECRET` (optional mirror if your platform expects it), `CORS_ORIGINS=https://your-vercel-app.vercel.app`, and `DATABASE_URL=sqlite:///./data/affectivebeat.db` (or a PostgreSQL URL).
-2. **Frontend (Vercel):**
-   - Before deploying, replace `https://YOUR-BACKEND-DOMAIN.onrender.com` in `frontend/vercel.json` with your real Render or Railway backend URL so `/api/:path*` rewrites reach FastAPI.
-   - Import the repo in Vercel and set **Root Directory** to `frontend` (Vite preset; build command `npm run build`, output directory `dist`).
-   - `frontend/vercel.json` handles SPA fallback rewrites so direct visits or refreshes on `/privacy`, `/terms`, `/camera`, `/player`, and `/experiments` never 404.
-
-## Verification & IEEE Research
-
-```powershell
-# Backend test suite (17 passed)
-.\.venv\Scripts\python.exe -m pytest -v
-
-# Regenerate synthetic IEEE benchmarks & PNG plots
-.\.venv\Scripts\python.exe experiments\run_benchmarks.py
-
-# Frontend type-check & production build (0 errors)
-cd frontend
-npx tsc -b && npx vite build
-```
-
-For full equation-to-code traceability (Eqs. 1–6), hyperparameter defaults, benchmark tables/plots, security evidence, and remaining human-evaluation steps, see [docs/IEEE_RESEARCH_EVIDENCE.md](docs/IEEE_RESEARCH_EVIDENCE.md).
